@@ -1,0 +1,147 @@
+@baseUrl = http://localhost:5216
+@token = {{login.response.body.$.accessToken}}
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Register a test account (change the email before sending)
+# @name register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "displayName": "Usuario de prueba",
+  "email": "usuario@example.com",
+  "password": "Cambiar-esta-clave-123"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@example.com",
+  "password": "Cambiar-esta-clave-123"
+}
+
+### Current profile
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### List transactions
+GET {{baseUrl}}/api/transactions
+Authorization: Bearer {{token}}
+
+### Unauthorized request (expect 401)
+GET {{baseUrl}}/api/transactions
+
+### Create transaction
+# @name createTransaction
+POST {{baseUrl}}/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Compra de prueba",
+  "amount": 125.50,
+  "type": "gasto",
+  "category": "Alimentación",
+  "paymentMethod": "Tarjeta",
+  "date": "2026-11-19T12:00:00-07:00",
+  "isRecurring": false,
+  "note": "Eliminar después de probar",
+  "frequency": "Único / Eventual",
+  "collectionDay": "",
+  "autoRegister": false,
+  "isNetAmount": true,
+  "grossAmount": null
+}
+
+### Update transaction (replace id with the returned id)
+PUT {{baseUrl}}/api/transactions/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Compra actualizada",
+  "amount": 130,
+  "type": "gasto",
+  "category": "Alimentación",
+  "paymentMethod": "Tarjeta",
+  "date": "2026-11-19T12:00:00-07:00",
+  "isRecurring": false,
+  "note": null
+}
+
+### Delete transaction (replace id with the returned id)
+DELETE {{baseUrl}}/api/transactions/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### List budgets
+GET {{baseUrl}}/api/budgets?period=2026-11
+Authorization: Bearer {{token}}
+
+### Create budget
+POST {{baseUrl}}/api/budgets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "category": "Alimentación",
+  "period": "2026-11",
+  "limitAmount": 3000
+}
+
+### Update budget (replace id with the returned id)
+PUT {{baseUrl}}/api/budgets/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "category": "Alimentación",
+  "period": "2026-11",
+  "limitAmount": 3500
+}
+
+### Delete budget (replace id with the returned id)
+DELETE {{baseUrl}}/api/budgets/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### List goals
+GET {{baseUrl}}/api/goals
+Authorization: Bearer {{token}}
+
+### Create savings goal
+POST {{baseUrl}}/api/goals
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Fondo de emergencia",
+  "currentAmount": 500,
+  "targetAmount": 10000,
+  "targetDate": "2027-12-31T23:59:59-07:00",
+  "type": "ahorro",
+  "monthlyAmount": 500,
+  "annualInterestRate": 0
+}
+
+### Update goal (replace id with the returned id)
+PUT {{baseUrl}}/api/goals/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Fondo de emergencia",
+  "currentAmount": 750,
+  "targetAmount": 10000,
+  "targetDate": "2027-12-31T23:59:59-07:00",
+  "type": "ahorro",
+  "monthlyAmount": 500,
+  "annualInterestRate": 0
+}
+
+### Delete goal (replace id with the returned id)
+DELETE {{baseUrl}}/api/goals/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
